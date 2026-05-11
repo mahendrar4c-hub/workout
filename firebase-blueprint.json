@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User's health data and PCOD status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "age": { "type": "number" },
+        "weight": { "type": "number" },
+        "height": { "type": "number" },
+        "pcodSymptoms": { "type": "array", "items": { "type": "string" } },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "onboardingCompleted"]
+    },
+    "DailyLog": {
+      "title": "Daily Health Log",
+      "description": "Daily tracking of symptoms and habits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "weight": { "type": "number" },
+        "mood": { "type": "string" },
+        "energy": { "type": "number" },
+        "waterIntake": { "type": "number" },
+        "steps": { "type": "number" },
+        "symptoms": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "CycleLog": {
+      "title": "Cycle Log",
+      "description": "Menstrual cycle tracking data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "flowIntensity": { "type": "string" },
+        "symptoms": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "PersonalizedPlan": {
+      "title": "Personalized AI Plan",
+      "description": "AI generated diet and workout plans",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["diet", "workout"] },
+        "content": { "type": "string" },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "UserProfile",
+      "description": "Root collection for all users"
+    },
+    "users/{userId}/logs": {
+      "schema": "DailyLog",
+      "description": "Daily logs for each user"
+    },
+    "users/{userId}/cycles": {
+      "schema": "CycleLog",
+      "description": "Menstrual cycle logs for each user"
+    },
+    "users/{userId}/plans": {
+      "schema": "PersonalizedPlan",
+      "description": "AI-generated plans for each user"
+    }
+  }
+}
